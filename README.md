@@ -66,3 +66,8 @@ Ressources :
 https://docs.ml5js.org/#/reference/depthestimation
 
 To be continued...
+
+
+# Grande tirade 5 : Cours 3 
+30 novembre 2026
+
