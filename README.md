@@ -86,4 +86,5 @@ Je vais développer ce premier test cette semaine.
 # Grande tirade 6 : Travail sur le projet final
 4 décembre 2026
 
+mon image de desktop est visible en tout temps un peu comme un BG. Lorsque je bouge ma souris ou que je click, un message d'erreur est displayed automatiquement. C'est vraiment NIIIIICE! J'ai eu des petits bugs pour faire fonctionner ma fonction. Je me suis dit intuitivement qu'en utilisant la fonction draw je pourrais dire "si je dessine alors diplay message erreur, si je dessine pas laisse le desktop. Je me suis un peu aidé avec gemini pour dégugger cela. Il me reste à voir pour déstretcher le desktop malgré que ce petit stretch donne une vibe un peu creepy, on sent que quelque chose de mauvais s'en vient...
 
