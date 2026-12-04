@@ -10,34 +10,38 @@ function preload() {
 
 function setup() {
 createCanvas(960, 540);
-//  image(desktop,0,0);
-  image(desktop, 0, 0, width, height);
+image(desktop, 0, 0);
+//   createCanvas(desktop.width, desktop.height);
+//   desktop.resize(960, 0);
 
 }
 
-function draw() {
+    function draw() {
+  background(220);
 
-if (doigtX > ellipsePosX) {
-    ellipsePosX = ellipsePosX - vitesse;
-    }
+  // Vérifie si la souris a changé de position depuis la dernière frame
+  if (mouseX !== pmouseX || mouseY !== pmouseY) {
+       textFont('Agrave Pro');
+background(250,30,210);
+fill (250);
+textSize(100);
+textAlign(CENTER, CENTER)
+text('ERROR404', width/2, height/2);
+  } else {
+image(desktop, 0, 0, width, height);
+  }
 
-else if (doigtX < ellipsePosX) {
-    ellipsePosX = ellipsePosX + vitesse;
-    }
-
-// textFont('Agrave Pro');
-// background(250,30,210);
-// fill (250);
-// textSize(100);
-// textAlign(CENTER, CENTER)
-// text('ERROR404', width/2, height/2);
- //image(refletImage,150,150); 
- //image(error404,150,150);
+  if (mouseIsPressed) {
+textFont('Agrave Pro');
+background(250,30,210);
+fill (250);
+textSize(100);
+textAlign(CENTER, CENTER);
+text('ERROR404', width/2, height/2);  }
 }
 
-function mousePressed() {
-     image(error404,150,150);
-}
+// function mousePressed() {
+// }
 
 
 // // DES7720 — EXERCICE 3 — Conditions, animations et sons
