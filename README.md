@@ -71,3 +71,19 @@ To be continued...
 # Grande tirade 5 : Cours 3 
 30 novembre 2026
 
+Aujourd'hui on a fait quelques tests en classe de text et nombre. j'ai établi un plan de match pour le premier test pour mon projet final que je vais faire cette semaine. 
+
+En gros ce serait 
+let iamge desktop
+let image error404
+map oopacité deimage error à mouvement de souris
+image active en tout temps error404
+quand souris bouge image error 100% oppaque
+quand souris bouge pas error est à 0% oppaque.
+
+Je vais développer ce premier test cette semaine.
+
+# Grande tirade 6 : Travail sur le projet final
+4 décembre 2026
+
+

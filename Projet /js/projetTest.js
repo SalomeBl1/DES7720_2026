@@ -1,31 +1,42 @@
 
-let refletImage;
-let error404
+let desktop;
+let error404;
 
 function preload() {
-    refletImage = loadImage("./assets/images/reflet.jpg");
-    error404 = loadImage("./assets/images/error404.jpg");
+    desktop = loadImage("./assets/images/desktop.png");
+    error404 = loadImage("./assets/images/error404.png");
 }
 
 
 function setup() {
-createCanvas(640, 640);
-//  image(error404,150,150);
+createCanvas(960, 540);
+//  image(desktop,0,0);
+  image(desktop, 0, 0, width, height);
 
 }
 
 function draw() {
+
+if (doigtX > ellipsePosX) {
+    ellipsePosX = ellipsePosX - vitesse;
+    }
+
+else if (doigtX < ellipsePosX) {
+    ellipsePosX = ellipsePosX + vitesse;
+    }
+
 // textFont('Agrave Pro');
-background(250,30,210);
-fill (250);
-textSize(100);
-textAlign(CENTER, CENTER)
-text('ERROR404', width/2, height/2);
+// background(250,30,210);
+// fill (250);
+// textSize(100);
+// textAlign(CENTER, CENTER)
+// text('ERROR404', width/2, height/2);
  //image(refletImage,150,150); 
  //image(error404,150,150);
 }
 
 function mousePressed() {
+     image(error404,150,150);
 }
 
 

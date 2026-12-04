@@ -1,6 +1,3 @@
-
-
-
 let cameraMain;
 let modeleMain;
 let mains = [];
