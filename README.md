@@ -63,10 +63,10 @@ J'ai duppliqué le dossier cours 2 test où j'ai réalisé ma combinaison révé
 # Grande tirade 4 : Idéation autour du projet de ERREUR de proximité
 23 novembre 2026
 
-Squetch : 
+**Squetch :**
 idée : if plus petit que 50cm alors ERREUR 404. if plus petit que 1M alors le dessin disparait peu à peu avec l'oppacité. if à plus de 2M alors desktop et souris apparaissent.
 
-Ressources :
+**Ressources :**
 https://docs.ml5js.org/#/reference/depthestimation
 
 To be continued...
@@ -89,12 +89,12 @@ Je vais développer ce premier test cette semaine.
 
 image plan de match
 
-# Grande tirade 6 : Travail sur le projet final
+# Grande tirade 6 : Créer la première interaction "desktop, message erreur, souris" du projet final
 4 décembre 2026
 
 Mon image de desktop est visible en tout temps un peu comme un BG. Lorsque je bouge ma souris ou que je click, un message d'erreur est displayed automatiquement. C'est vraiment NIIIIICE! J'ai eu des petits bugs pour faire fonctionner ma fonction. Je me suis dit intuitivement qu'en utilisant la fonction draw je pourrais dire "si je dessine alors diplay message erreur, si je dessine pas laisse le desktop. Je me suis un peu aidé avec gemini pour dégugger cela. Il me reste à voir pour déstretcher le desktop malgré que ce petit stretch donne une vibe un peu creepy, on sent que quelque chose de mauvais s'en vient...
 
-# Grande tirade 7 : Travail sur le projet final
+# Grande tirade 7 : Réflexion sur premiere interaction et prochaines étapes
 5 décembre 2026
 
 À revoir mon animation interactive, je pense que j'aimerais qu'on ne voit pas la souris lorsqu'on voit la page erreur. Parce que je pense que le monde essaierait quand même de faire quelque chose sur l'écran malgré le message d'erreur. 
@@ -109,12 +109,20 @@ Autre réflection : j'avais démarré par faire ce test actuel pour tester l'int
 
 D'ailleurs, ça me fait penser! Je verrais bien la mission de devoir écrire un mot avec les pieds!
 
-image
 
-prochaines étapes à réaliser : 
+**prochaines étapes à réaliser :**
 
 - faire disparaitre curseur lors des messages d'erreur. 
 - image desktop moins chargée? 
 - ajouter d'un bouton d'appel à l'action.
 - bouton déclenche une action (peut-être un GIF pour le moment.)
 - ajouter interaction avec les mains. Pour l'instant on pourrait dire : si utilisation de main, pas de message d'erreur, et peut déclencher l'action en pinçant. 
+
+
+**Tests**
+- j'ai réussi à faire disparaitre le curseur dans le déplacement mais pas pendant le click. j'ai utilisé la phrase suivante dans une fonction hors de fuction Draw() : 
+
+function mousePressed() {
+  noCursor(); 
+}
+
