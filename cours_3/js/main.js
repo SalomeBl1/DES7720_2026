@@ -36,3 +36,14 @@ number = number + 1;
 
 function mousePressed() {
 }
+
+
+
+    // MESSAGE ERREUR FUSHIA
+    
+    //textFont('Agrave Pro');
+    // background(250,30,210);
+    // fill (250);
+    // textSize(100);
+    // textAlign(CENTER, CENTER);
+    // text('ERROR404', width/2, height/2);  
