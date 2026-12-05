@@ -25,10 +25,6 @@ function setup() {
   //   createCanvas(desktop.width, desktop.height);
   //   desktop.resize(960, 0);
 
-  
-  // ellipsePosX = width / 2;
-  // ellipsePosY = height / 2;
-
   demarrerMain();
 
 }
@@ -65,9 +61,9 @@ function draw() {
   if (mouseX !== pmouseX || mouseY !== pmouseY) {
     noCursor(); // Cache le curseur pendant le mouvement
   } 
-  else {
-    cursor();   // Réaffiche le curseur à l'arrêt
-  }
+  // else {
+  //   cursor();   // Réaffiche le curseur à l'arrêt
+  // }
 
   // SECTION MAIN
 
