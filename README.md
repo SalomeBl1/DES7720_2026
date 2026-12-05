@@ -39,7 +39,11 @@ IDÉES POUR MON PROJET
 Peut-être qu'il y a un besoin d'avertir mais on a peur de déranger alors on ne l'appuira pas... Et si..... Appuyer sur le bouton te donne un bisou? 
 Attention danger de recevoir de l'affection! 
 
+image
+
 - j'adore aussi l'idée d'avoir un ordinateur anti-ordinateur. Le plus loin de l'écran, le mieux ça fonctionne. Exemple : à moins de 50sm - ERREUR 404. À moins de 1 M, ça disparait tranquillement pas vite. À plus de deux mètres tu accèdes enfin au desktop! Et là, il pourrait y avoir une mission à faire... ouvrir un dossier important avec le pied?
+
+image
 
 - j'aime aussi l'idée d'explorer l'inverse des réseaux sociaux. Genre des images totalement random qui appraraissent à chaque interaction. Plus tu cliques plus tu t'expose à du contenu innatendu que tu ne veux pas nécéssairement voir. Cela explore notre non-exposition à la variété de contenu et notre polarisation politique...
 
@@ -83,8 +87,34 @@ quand souris bouge pas error est à 0% oppaque.
 
 Je vais développer ce premier test cette semaine.
 
+image plan de match
+
 # Grande tirade 6 : Travail sur le projet final
 4 décembre 2026
 
-mon image de desktop est visible en tout temps un peu comme un BG. Lorsque je bouge ma souris ou que je click, un message d'erreur est displayed automatiquement. C'est vraiment NIIIIICE! J'ai eu des petits bugs pour faire fonctionner ma fonction. Je me suis dit intuitivement qu'en utilisant la fonction draw je pourrais dire "si je dessine alors diplay message erreur, si je dessine pas laisse le desktop. Je me suis un peu aidé avec gemini pour dégugger cela. Il me reste à voir pour déstretcher le desktop malgré que ce petit stretch donne une vibe un peu creepy, on sent que quelque chose de mauvais s'en vient...
+Mon image de desktop est visible en tout temps un peu comme un BG. Lorsque je bouge ma souris ou que je click, un message d'erreur est displayed automatiquement. C'est vraiment NIIIIICE! J'ai eu des petits bugs pour faire fonctionner ma fonction. Je me suis dit intuitivement qu'en utilisant la fonction draw je pourrais dire "si je dessine alors diplay message erreur, si je dessine pas laisse le desktop. Je me suis un peu aidé avec gemini pour dégugger cela. Il me reste à voir pour déstretcher le desktop malgré que ce petit stretch donne une vibe un peu creepy, on sent que quelque chose de mauvais s'en vient...
 
+# Grande tirade 7 : Travail sur le projet final
+5 décembre 2026
+
+À revoir mon animation interactive, je pense que j'aimerais qu'on ne voit pas la souris lorsqu'on voit la page erreur. Parce que je pense que le monde essaierait quand même de faire quelque chose sur l'écran malgré le message d'erreur. 
+
+Et à Propos de ce quelque chose, la prochaine étape serait de penser à qu'est ce que cette mission serait. Actuellement on voit une capture d'écran de mon desktop. Je pense que je devrais simplifier pour qu'il y ait moins d'information et peut-être avoir un dossier qui dit peut-être "MISSION À COMPLÉTER" ou bien "OUVRIR DOSSIER POUR COMPLÉTER LA MISSION" ou "VOTRE MISSION. l'objectif serait de clicker sur ce dossier ou bien ce bouton à voir ce qui est le plus attractif... Sauf que le click et déplacement de la souris déclenche l'erreur. 
+
+Lundi dernier j'avais parler de jouer sur l'opacité du message d'erreur, mais pour l'interaction avec la souris je trouve pas que ce soit pertinent. J'avais pensé à cette fonction un peu à titre d'indice pour faire un peu comme un chaud froid, pour que la personne comprenne qu'en reculant il se passe quelque chose. Peut-être que ce test d'opacité viendra dans un deuxième temps. 
+
+Je me pose aussi la question si je devrais donner des indices pour garder l'utilisateur en mode résolution de problème plutôt qu'en mode " ça marche pas". Par exemple "erreur 404, trop proche" , "erreur 404 pas touche à la souris"... Peut-être que ces indices rendrait la chose trop facile... Peut-être y aurait-il le mode facile et le mode difficile?
+
+Autre réflection : j'avais démarré par faire ce test actuel pour tester l'interaction mais je pense que cette interaction fait partie de mon "jeu". Je pense que j'aimerais ajouter à ça des couches mais pas remplacer cette interaction. En gros, dans mon installation, il y aurait une chaise et une table et un écran. La personne viendrait s'assoir face à l'écran et au desktop allumé et commencerait l'interaction. intuitivement la personne utilisera la souris. Puis comme cela ne marche pas, la personne tentera d'autres techniques et c'est là que la personne aura recours peut-être à ses mains puis son corps et se reculant. 
+
+D'ailleurs, ça me fait penser! Je verrais bien la mission de devoir écrire un mot avec les pieds!
+
+image
+
+prochaines étapes à réaliser : 
+
+- faire disparaitre curseur lors des messages d'erreur. 
+- image desktop moins chargée? 
+- ajouter d'un bouton d'appel à l'action.
+- bouton déclenche une action (peut-être un GIF pour le moment.)
+- ajouter interaction avec les mains. Pour l'instant on pourrait dire : si utilisation de main, pas de message d'erreur, et peut déclencher l'action en pinçant. 
