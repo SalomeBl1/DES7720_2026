@@ -119,10 +119,31 @@ D'ailleurs, ça me fait penser! Je verrais bien la mission de devoir écrire un 
 - ajouter interaction avec les mains. Pour l'instant on pourrait dire : si utilisation de main, pas de message d'erreur, et peut déclencher l'action en pinçant. 
 
 
-**Tests**
+**Tests curseurs**
+
 - j'ai réussi à faire disparaitre le curseur dans le déplacement mais pas pendant le click. j'ai utilisé la phrase suivante dans une fonction hors de fuction Draw() : 
 
 function mousePressed() {
   noCursor(); 
 }
 
+J'ai finalement retiré le curseur souris au complet car c'est en soi un indice que la souris n'est pas une bonne piste d'interaction et qu'il faudra trouver d'autres ressources...
+
+
+**Tests main**
+- j'ai ajouté la fonction main qui pour le moment fonctionne avec image reflet apparaissant dans l'ellipse (cours2 test)
+- finalement j'ai retiré toute la partie image reflet et ellipse. Actuellement, lorsqu'on bouge la souris, plus de curseur et erreur 404 arrive, puis si on bouge la main, la main apparait dessinée à l'écran.
+
+[!NOTE]lorsque la main pince cela créé un bug et la main disparait. 
+
+j'ai changé message d'erreurs 404 sur fond rose pour une image de chat narquois avec message erreur.
+[!NOTE]Cette image a été généré avec l'IA. Je le déclare ici mais je devrais peut-être le déclarer dans mon expérience?
+
+**Prochaine étape**
+- ajouter un bouton appel à l'action et faire interagir main avec bouton pour déclencher un GIF animé
+
+[!NOTE]Pour le moment je n'arrive pas à créer le rectangle de couleur.
+
+J'ai organisé mon contenu pour la lisibilité.
+
+[!NOTE] avec le tag [!NOTE] c'est des bugs à checker pour la prochaine fois pour m'aider à reprendre là où j'avais laisser plus rapidement. Je sais pas trop comment souligner mon texte autrement. 
