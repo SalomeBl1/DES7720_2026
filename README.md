@@ -73,7 +73,7 @@ To be continued...
 
 
 # Grande tirade 5 : Cours 3 
-30 novembre 2026
+## 30 novembre 2026
 
 Aujourd'hui on a fait quelques tests en classe de text et nombre. j'ai établi un plan de match pour le premier test pour mon projet final que je vais faire cette semaine. 
 
@@ -90,12 +90,12 @@ Je vais développer ce premier test cette semaine.
 image plan de match
 
 # Grande tirade 6 : Créer la première interaction "desktop, message erreur, souris" du projet final
-4 décembre 2026
+## 4 décembre 2026
 
 Mon image de desktop est visible en tout temps un peu comme un BG. Lorsque je bouge ma souris ou que je click, un message d'erreur est displayed automatiquement. C'est vraiment NIIIIICE! J'ai eu des petits bugs pour faire fonctionner ma fonction. Je me suis dit intuitivement qu'en utilisant la fonction draw je pourrais dire "si je dessine alors diplay message erreur, si je dessine pas laisse le desktop. Je me suis un peu aidé avec gemini pour dégugger cela. Il me reste à voir pour déstretcher le desktop malgré que ce petit stretch donne une vibe un peu creepy, on sent que quelque chose de mauvais s'en vient...
 
 # Grande tirade 7 : Réflexion sur premiere interaction et prochaines étapes
-5 décembre 2026
+## 5 décembre 2026
 
 À revoir mon animation interactive, je pense que j'aimerais qu'on ne voit pas la souris lorsqu'on voit la page erreur. Parce que je pense que le monde essaierait quand même de faire quelque chose sur l'écran malgré le message d'erreur. 
 
@@ -147,3 +147,28 @@ j'ai changé message d'erreurs 404 sur fond rose pour une image de chat narquois
 J'ai organisé mon contenu pour la lisibilité.
 
 [!NOTE] avec le tag [!NOTE] c'est des bugs à checker pour la prochaine fois pour m'aider à reprendre là où j'avais laisser plus rapidement. Je sais pas trop comment souligner mon texte autrement. 
+
+
+# Grande tirade 8 : Cours 4
+## 7 décembre 2026
+
+NOTES : comment formater - markdown cheatsheet.
+
+# titre 
+## date
+**gras**
+*italique*
+- liste
+1. hey
+2. heyo
+[lien] (URL)
+! [description] (image.jpg)
+
+**penser à voix haute - Think aloud**
+vient de la psychologie cognitive
+donner une mission sans trop de contexte. 
+la personne qui prend les commandes dois dire ce qu'elle remarque, ce qu'elle essaye de faire, ce qui l'étonne, même si elle n'est pas sûre de comprendre.
+observateur doit bien regarder s'il y a des choses non-dites et en prendre note. 
+attendre avant de poser une question lors d'un silence. 
+puis, deuxieme passe de questions par la suite...
+exemple: J'ai vu que tu as clické sur ça deux fois, pourquoi?
