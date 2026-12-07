@@ -6,7 +6,7 @@
 
 let state = "debut";
 
-
+//ajout git
 function setup() {
   // 1. Créer le canevas et définir les propriétés du texte.
 
