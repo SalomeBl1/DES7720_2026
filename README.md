@@ -89,12 +89,12 @@ Je vais développer ce premier test cette semaine.
 
 image plan de match
 
-# Grande tirade 6 : Créer la première interaction "desktop, message erreur, souris" du projet final
+# Grande tirade 6 : Update projet 1 - Créer la première interaction "desktop, message erreur, souris" du projet final
 ## 4 décembre 2026
 
 Mon image de desktop est visible en tout temps un peu comme un BG. Lorsque je bouge ma souris ou que je click, un message d'erreur est displayed automatiquement. C'est vraiment NIIIIICE! J'ai eu des petits bugs pour faire fonctionner ma fonction. Je me suis dit intuitivement qu'en utilisant la fonction draw je pourrais dire "si je dessine alors diplay message erreur, si je dessine pas laisse le desktop. Je me suis un peu aidé avec gemini pour dégugger cela. Il me reste à voir pour déstretcher le desktop malgré que ce petit stretch donne une vibe un peu creepy, on sent que quelque chose de mauvais s'en vient...
 
-# Grande tirade 7 : Réflexion sur premiere interaction et prochaines étapes
+# Grande tirade 7 : Update projet 2 - Réflexion sur premiere interaction et prochaines étapes
 ## 5 décembre 2026
 
 À revoir mon animation interactive, je pense que j'aimerais qu'on ne voit pas la souris lorsqu'on voit la page erreur. Parce que je pense que le monde essaierait quand même de faire quelque chose sur l'écran malgré le message d'erreur. 
@@ -172,3 +172,48 @@ observateur doit bien regarder s'il y a des choses non-dites et en prendre note.
 attendre avant de poser une question lors d'un silence. 
 puis, deuxieme passe de questions par la suite...
 exemple: J'ai vu que tu as clické sur ça deux fois, pourquoi?
+
+
+
+# Grande tirade 9 : Update projet 3 
+## 10 décembre 2026
+
+Aujourd'hui, ma mission principale était d'ajouter un bouton appel à l'action et faire interagir main avec bouton pour déclencher un GIF animé. 
+Avant de réussir, je n'était pas sure si je voulais un bouton ou autre.
+j'ai commencé par mettr une autre photo de desktop moins chargée visuellement (j'ai demandé à chatgpt de cleaner ma capture d'écran de mon desktop)
+j'ai voulu ajouter, au lieu du bouton, un dossier "mission à compléter"
+J'ai pensé qu'il pourrait déclencher un gif festif, j'en ai choisi un de chat pour rester dans la thématique, mais je pense que ça pourrait être drole si le GIF est vraiment nul... genre : "waow tout ces efforts pour ça..." Je vais y réfléchir.
+
+Ma todo d'aujourd'hui était : 
+
+- ajout image dossier pour créer un bouton
+- ajout de gif final pour compléter mission
+- réussir à faire pincer sans faire bugger systeme
+- réussir à pincer et faire apparaitre image
+- réussir à pincer dans la boite pour faire apparaitre image.
+- readme
+
+Ma difficulté principale dans le code était de définir la zone clickable, et j'ai pu demander de l'aide à Junior. J'avais aussi les question suivantes : 
+
+Questions pour appel Junior : 
+- commange pour aligner contenu? Réponse opt + shift + F et plugIn Prettier
+- split screen et live preview ? Réponse démarrer depuis page html
+- problème d'avoir à reloader page à chaque changement? Réponse ; on ne sait pas pour le moment.
+- image stretched ? Réponse : canvas force les image à un format. Prendre format d'image principale et setter ça comme taille de canvas (ou ratio)
+- Comment faire pincer à un endroit spécifique ou sur une image?
+Réponse : définir la zone pour doigtX et doigtY pour en gros dessiner la boite dans laquelle est activiée l'action. 
+ligne de code donnée : 
+    if (doigtX > dossierx && doigtX < dossierx + dossier.width && doigtY > dossiery && doigtY < dossiery + dossier.height) {
+    image(bravo, width / 2, height / 2);
+  }
+
+Maintenant que j'ai franchi ce cap, des nouvelles question se posent : 
+
+Mon intention initiale est de faire en sorte de faire reculer le plus possible de l'écran les utilisateurs.
+Mintenant que j'arrive à pincer le dossier mission, j'aimerais donner un indice pour faire reculer plus l'utilisatuer. Peut-être qu'en pinçant, l'image qui apparait est "OOps, trop proche!"
+Dans ce cas l'utilisateur serait amené à reculé pour découvrir son squelette à l'écran puis il devra utiliser une autre partie de son corps pour compléter la mission. 
+
+Prochaines étapes : 
+- ajout image "oops trop proche"
+- ajout code js body pose
+- ajout détéection et utilisation d'un autre point du code dans le code du bouton
