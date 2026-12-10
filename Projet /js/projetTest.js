@@ -1,20 +1,23 @@
 
-let desktop;
+// let desktop;
 let desktop1;
 let dossier;
-let error404;
+let bravo;
+// let error404;
 let chat404;
 
-let distanceMouseElipse;
+let distancePinceDossier;
 let vitesse;
 
 //________________
 
 function preload() {
   desktop1 = loadImage("./assets/images/desktop1.png");
-  error404 = loadImage("./assets/images/error404.png");
+  // error404 = loadImage("./assets/images/error404.png");
   chat404 = loadImage("./assets/images/chat404.png");
   dossier = loadImage("./assets/images/dossierMission.png");
+  bravo = loadImage("./assets/images/bravo.png");
+
 }
 
 //________________
@@ -33,18 +36,11 @@ function draw() {
   // BACKGROUND
   
     image(desktop1, 0, 0, width, height);
+  
 
   // BOUTON
 
-  //   fill(30, 144, 255); 
-  //  noStroke();
-  //  rect(220, 170, 160, 50, 10);
-    
-   // Texte bouton
-    // fill(255);
-    // textAlign(CENTER, CENTER);
-    // textSize(18);
-    // text("TA MISSION", 220 + 160 / 2, 170 + 50 / 2);
+    image(dossier, 570, 70, width/4, height/4);
 
 
   // SECTION SOURIS
@@ -55,6 +51,7 @@ function draw() {
     }      
     else {
     image(desktop1, 0, 0, width, height);
+    image(dossier, 570, 75, width/4, height/4);
    }
 
     if (mouseIsPressed) {
@@ -69,18 +66,21 @@ function draw() {
     // }
 
 
- // SECTION MAIN
+//  // SECTION MAIN
     dessinerMain();
 
 
 }
 
 
-
   // SECTION MAIN
 
-//   distanceMouseElipse = dist(doigtX, doigtY, ellipsePosX, ellipsePosY);
-//   vitesse = map(distanceMouseElipse, 0, width, 5, 0.001);
+//   if (pince && dist(doigtX, doigtY, 570, 70) < 50) {
+//   image(bravo, 200, 300);
+// }
+
+//   distancePinceDossier = dist(doigtX, doigtY, ellipsePosX, ellipsePosY);
+//   vitesse = map(distancePinceDossier, 0, width, 5, 0.001);
 
 //   if (doigtX > ellipsePosX) {
 //     ellipsePosX = ellipsePosX - vitesse;
