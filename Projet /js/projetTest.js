@@ -1,6 +1,7 @@
 
 let desktop;
 let desktop1;
+let dossier;
 let error404;
 let chat404;
 
@@ -13,14 +14,13 @@ function preload() {
   desktop1 = loadImage("./assets/images/desktop1.png");
   error404 = loadImage("./assets/images/error404.png");
   chat404 = loadImage("./assets/images/chat404.png");
+  dossier = loadImage("./assets/images/dossierMission.png");
 }
 
 //________________
 
 function setup() {
   createCanvas(960, 540);
-  //   createCanvas(desktop.width, desktop.height);
-  //   desktop.resize(960, 0);
 
   demarrerMain();
 
@@ -32,7 +32,7 @@ function draw() {
 
   // BACKGROUND
   
-    image(desktop1, 0, 0);
+    image(desktop1, 0, 0, width, height);
 
   // BOUTON
 
