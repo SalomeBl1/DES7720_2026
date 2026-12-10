@@ -1,5 +1,6 @@
 
 let desktop;
+let desktop1;
 let error404;
 let chat404;
 
@@ -9,7 +10,7 @@ let vitesse;
 //________________
 
 function preload() {
-  desktop = loadImage("./assets/images/desktop.png");
+  desktop1 = loadImage("./assets/images/desktop1.png");
   error404 = loadImage("./assets/images/error404.png");
   chat404 = loadImage("./assets/images/chat404.png");
 }
@@ -31,19 +32,19 @@ function draw() {
 
   // BACKGROUND
   
-    image(desktop, 0, 0);
+    image(desktop1, 0, 0);
 
   // BOUTON
 
-    fill(30, 144, 255); 
-   noStroke();
-   rect(220, 170, 160, 50, 10);
+  //   fill(30, 144, 255); 
+  //  noStroke();
+  //  rect(220, 170, 160, 50, 10);
     
    // Texte bouton
-    fill(255);
-    textAlign(CENTER, CENTER);
-    textSize(18);
-    text("TA MISSION", 220 + 160 / 2, 170 + 50 / 2);
+    // fill(255);
+    // textAlign(CENTER, CENTER);
+    // textSize(18);
+    // text("TA MISSION", 220 + 160 / 2, 170 + 50 / 2);
 
 
   // SECTION SOURIS
@@ -51,9 +52,9 @@ function draw() {
     if (mouseX !== pmouseX || mouseY !== pmouseY) {
       image(chat404, 0, 0, width, height);
     
-    } 
+    }      
     else {
-    image(desktop, 0, 0, width, height);
+    image(desktop1, 0, 0, width, height);
    }
 
     if (mouseIsPressed) {
