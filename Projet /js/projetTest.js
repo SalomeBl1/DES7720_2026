@@ -8,6 +8,9 @@ let oops;
 let dossierx = 570;
 let dossiery = 70;
 
+let bodyPose;
+let poses = [];
+
 
 //________________
 
@@ -18,14 +21,17 @@ function preload() {
   bravo = loadImage("./assets/images/bravo.gif");
   oops = loadImage("./assets/images/ooops.jpg");
 
+  bodyPose = ml5.bodyPose();
+
 }
 
 //________________
 
 function setup() {
   createCanvas(1556 / 1.5, 1011 / 1.5);
+  
   demarrerMain();
-
+  
 }
 
 //________________
@@ -70,6 +76,23 @@ function draw() {
 
   dessinerMain();
 
+
+  for (let pose of poses) {
+  for (let point of pose.keypoints) {
+
+    if (point.confidence > 0.2) {
+
+      let x = width - point.x * width / cameraMain.width;
+      let y = point.y * height / cameraMain.height;
+
+      fill(255, 0, 255);
+      noStroke();
+      circle(x, y, 10);
+
+    }
+  }
+}
+
 }
 
 //_______________
@@ -82,6 +105,11 @@ function doigtReleased() {
  
 
 }   
+
+function gotPoses(results) {
+  poses = results;
+  console.log(poses);
+}
 
 
 

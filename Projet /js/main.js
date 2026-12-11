@@ -12,15 +12,21 @@ function demarrerMain() {
   doigtX = width / 2;
   doigtY = height / 2;
 
-  cameraMain = createCapture(VIDEO, function() {
+  cameraMain = createCapture(VIDEO, function () {
+
+    // BODY POSE
+    bodyPose.detectStart(cameraMain, gotPoses);
+
+    // HAND POSE
     modeleMain = ml5.handPose({
-  maxHands: 1,
-  minDetectionConfidence: 0.8,
-  minTrackingConfidence: 0.8
-}, function()  {
+      maxHands: 1,
+      minDetectionConfidence: 0.8,
+      minTrackingConfidence: 0.8
+
+    }, function () {
       connexions = modeleMain.getConnections();
 
-      modeleMain.detectStart(cameraMain, function(resultats) {
+      modeleMain.detectStart(cameraMain, function (resultats) {
         mains = resultats;
       });
     });
@@ -35,7 +41,7 @@ function dessinerMain() {
   if (!mainVisible) return;
 
   // Adapter les points au canevas, en miroir.
-  let points = mains[0].keypoints.map(function(point) {
+  let points = mains[0].keypoints.map(function (point) {
     return {
       x: width - point.x * width / cameraMain.width,
       y: point.y * height / cameraMain.height

@@ -217,3 +217,19 @@ Prochaines étapes :
 - ajout image "oops trop proche"
 - ajout code js body pose
 - ajout détéection et utilisation d'un autre point du code dans le code du bouton
+
+
+
+______
+
+
+# Grande tirade 10 : Update projet 4 
+## 11 décembre 2026
+
+J'ai essayé de suivre la video de ml5 mais j'ai vite hurté des murs. J'ai ajouté petit à petit, puis retiré, revenir au début pour voir quelles erreur étaient deja existantes dans mon code de bases. J'ai vu que j'avais des dizaines de warning signs déjà mais qui n'empechait pas le code de fonctionner. 
+
+J'ai demandé de l'aide à chat pour m'aider à identifier les possibles erreurs, il y avait en effet déjà une variable video existante de le fichier code Main, donc j'essayais d'appeler la video deux fois à deux places différentes... J'ai donc vu que je peux appeler  "handCapture".
+
+J'ai réajouté variable, et fonctions petit à petit, et j'ai demandé de l'aide aussi pour aller détecter la position du corp dans la fonction "handCapture" du fichier main.  
+
+ça marche!!!!!!! J'envoie à Git.
