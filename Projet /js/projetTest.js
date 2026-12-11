@@ -2,6 +2,7 @@ let desktop1;
 let dossier;
 let bravo;
 let chat404;
+let oops;
 
 
 let dossierx = 570;
@@ -15,6 +16,7 @@ function preload() {
   chat404 = loadImage("./assets/images/chat404.png");
   dossier = loadImage("./assets/images/dossierMission.png");
   bravo = loadImage("./assets/images/bravo.gif");
+  oops = loadImage("./assets/images/ooops.jpg");
 
 }
 
@@ -62,7 +64,7 @@ function draw() {
 
   if (pince) {
     if (doigtX > dossierx && doigtX < dossierx + dossier.width && doigtY > dossiery && doigtY < dossiery + dossier.height) {
-    image(bravo, width / 2, height / 2);
+    image(oops, width / 2, height / 2);
   }
   }
 
