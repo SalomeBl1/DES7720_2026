@@ -4,10 +4,12 @@ let bravo;
 let chat404;
 let oops;
 
-
 let dossierx = 570;
 let dossiery = 70;
 
+let video
+let bodyPose;
+let poses = [];
 
 //________________
 
@@ -18,7 +20,15 @@ function preload() {
   bravo = loadImage("./assets/images/bravo.gif");
   oops = loadImage("./assets/images/ooops.jpg");
 
+  bodyPose = ml5.bodyPose("move.net");
 }
+
+function mousePressed() {
+  console.log("poses");
+  }
+
+function gotPoses(results) {
+  poses = results;}
 
 //________________
 
@@ -26,11 +36,18 @@ function setup() {
   createCanvas(1556 / 1.5, 1011 / 1.5);
   demarrerMain();
 
+  video = createCapture(VIDEO, {flipped: true});
+  video.hide();
+
+  bodyPose.detectStart(video, gotPoses);
 }
 
 //________________
 
 function draw() {
+
+  // video
+  image(video, 0, 0);
 
   // BACKGROUND
   image(desktop1, 0, 0, width, height);
@@ -42,22 +59,24 @@ function draw() {
 
   // SECTION SOURIS
 
-  if (mouseX !== pmouseX || mouseY !== pmouseY) {
-    image(chat404, 0, 0, width, height);
 
-  }
-  else {
-    image(desktop1, 0, 0, width, height);
-    image(dossier, dossierx, dossiery, width / 4, height / 4);
-  }
 
-  if (mouseIsPressed) {
-    image(chat404, 0, 0, width, height);
-  }
+  // if (mouseX !== pmouseX || mouseY !== pmouseY) {
+  //   image(chat404, 0, 0, width, height);
 
-  if (mouseX !== pmouseX || mouseY !== pmouseY) {
-    noCursor(); // Cache le curseur pendant le mouvement
-  }
+  // }
+  // else {
+  //   image(desktop1, 0, 0, width, height);
+  //   image(dossier, dossierx, dossiery, width / 4, height / 4);
+  // }
+
+  // if (mouseIsPressed) {
+  //   image(chat404, 0, 0, width, height);
+  // }
+
+  // if (mouseX !== pmouseX || mouseY !== pmouseY) {
+  //   noCursor(); // Cache le curseur pendant le mouvement
+  // }
 
 
   // SECTION MAIN
