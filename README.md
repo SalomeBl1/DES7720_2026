@@ -244,7 +244,20 @@ Ensuite j'aimerais programmer que en utilisant les genous ou le pieds, le dossie
 
 TODO:
 
-1. Ajouter 2 états (début desktop, interaction souris, interaction main), et état 2 (fin : squelette apparait après 15secondes et dossier devient clickable pour finir mission.)
+1. Ajouter 2 états (début desktop, interaction souris, interaction main), et état 2 (fin : squelette apparait après 5secondes et dossier devient clickable pour finir mission.)
 
-2. Utiliser coordonnées genous et pieds pour accéder à la fin de la mission.
+2. Utiliser coordonnées genous et pieds droits pour accéder à la fin de la mission.
+
+J'ai réussi!
+
+J'envoie à git!
+
+Juste j'essaye de trouver un moyen pour déclencher un restart. 
+Pour le faire, j'avais essayé la condition ci-dessous, mais elle ne marche pas super bien pour moi car je l'ai mis dans ma fonction mousepressed qui me permet de déclencher la fin. Ce pendant la fin du jeu n'est pas un mousePrssed...
+
+  if (state === "debut") {
+    state = "fin";
+  } else if (state === "fin") {
+    state = "debut";
+  }
 

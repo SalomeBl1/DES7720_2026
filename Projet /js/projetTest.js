@@ -13,6 +13,12 @@ let poses = [];
 let connections = [];
 let pointsSmooth = [];
 
+let state = "debut";
+
+let piedX = 0;
+let piedY = 0;
+let genouX = 0;
+let genouY = 0;
 
 
 //________________
@@ -40,10 +46,20 @@ function setup() {
 
 }
 
-//________________
-
 function draw() {
 
+  if (state === "debut") {
+    debut();
+
+  } else if (state === "fin") {
+    fin();
+  }
+
+}
+
+//________________
+
+function debut() {
   // BACKGROUND
   image(desktop1, 0, 0, width, height);
 
@@ -81,6 +97,36 @@ function draw() {
   }
 
   dessinerMain();
+}
+
+function fin() {
+
+  // BACKGROUND
+  image(desktop1, 0, 0, width, height);
+
+
+  // BOUTON
+  image(dossier, dossierx, dossiery, width / 4, height / 4);
+
+
+  // SECTION SOURIS
+
+  if (mouseX !== pmouseX || mouseY !== pmouseY) {
+    image(chat404, 0, 0, width, height);
+
+  }
+  else {
+    image(desktop1, 0, 0, width, height);
+    image(dossier, dossierx, dossiery, width / 4, height / 4);
+  }
+
+  if (mouseIsPressed) {
+    image(chat404, 0, 0, width, height);
+  }
+
+  if (mouseX !== pmouseX || mouseY !== pmouseY) {
+    noCursor(); // Cache le curseur pendant le mouvement
+  }
 
 
   // SECTION CORPS
@@ -90,7 +136,7 @@ function draw() {
   for (let pose of poses) {
     // for (let point of pose.keypoints) {
     for (let i = 0; i < pose.keypoints.length; i++) {
-  let point = pose.keypoints[i];
+      let point = pose.keypoints[i];
 
       if (point.confidence > 0.2) {
 
@@ -98,13 +144,13 @@ function draw() {
         let y = point.y * height / cameraMain.height;
 
         if (!pointsSmooth[i]) {
-  pointsSmooth[i] = { x: x, y: y };
-}
+          pointsSmooth[i] = { x: x, y: y };
+        }
 
-x = lerp(pointsSmooth[i].x, x, 0.2);
-y = lerp(pointsSmooth[i].y, y, 0.2);
+        x = lerp(pointsSmooth[i].x, x, 0.2);
+        y = lerp(pointsSmooth[i].y, y, 0.2);
 
-pointsSmooth[i] = { x: x, y: y };
+        pointsSmooth[i] = { x: x, y: y };
 
         fill(255, 0, 255);
         noStroke();
@@ -116,35 +162,92 @@ pointsSmooth[i] = { x: x, y: y };
 
     // LIGNES DU SQUELETTE
 
-for (let connexion of connections) {
+    for (let connexion of connections) {
 
-  let pointA = pose.keypoints[connexion[0]];
-  let pointB = pose.keypoints[connexion[1]];
+      let pointA = pose.keypoints[connexion[0]];
+      let pointB = pose.keypoints[connexion[1]];
 
-  if (pointA.confidence > 0.2 &&
-      pointB.confidence > 0.2 &&
-      pointsSmooth[connexion[0]] &&
-      pointsSmooth[connexion[1]]) {
+      if (pointA.confidence > 0.2 &&
+        pointB.confidence > 0.2 &&
+        pointsSmooth[connexion[0]] &&
+        pointsSmooth[connexion[1]]) {
 
-    stroke(255, 0, 0);
-    strokeWeight(2);
+        stroke(255, 0, 0);
+        strokeWeight(2);
 
-    line(
-      pointsSmooth[connexion[0]].x,
-      pointsSmooth[connexion[0]].y,
-      pointsSmooth[connexion[1]].x,
-      pointsSmooth[connexion[1]].y
-    );
+        line(
+          pointsSmooth[connexion[0]].x,
+          pointsSmooth[connexion[0]].y,
+          pointsSmooth[connexion[1]].x,
+          pointsSmooth[connexion[1]].y
+        );
+      }
+    }
+
+    if (pointsSmooth[16]) {
+      piedX = pointsSmooth[16].x;
+      piedY = pointsSmooth[16].y;
+    }
+
+    if (pointsSmooth[14]) {
+      genouX = pointsSmooth[14].x;
+      genouY = pointsSmooth[14].y;
+    }
+
+
+  // INTERACTION CORPS
+
+    if (poses.length > 0 && poses[0].keypoints[16].confidence > 0.2) {
+
+      if (piedX > dossierx &&
+        piedX < dossierx + width / 4 &&
+        piedY > dossiery &&
+        piedY < dossiery + height / 4) {
+
+        image(bravo, width / 2, height / 2);
+
+      }
+    }
+
+    if (poses.length > 0 && poses[0].keypoints[14].confidence > 0.2) {
+
+      if (genouX > dossierx &&
+        genouX < dossierx + width / 4 &&
+        genouY > dossiery &&
+        genouY < dossiery + height / 4) {
+
+        image(bravo, width / 2, height / 2);
+
+      }
+    }
   }
-}
 
-  }
 
 }
 
 //_______________
 
 function doigtPressed() {
+
+  if (state === "debut") {
+
+    if (doigtX > dossierx &&
+      doigtX < dossierx + width / 4 &&
+      doigtY > dossiery &&
+      doigtY < dossiery + height / 4) {
+
+      setTimeout(function () {
+        state = "fin";
+      }, 5000);
+
+    }
+    } else if (state === "fin") {
+
+    setTimeout(function () {
+      state = "debut";
+    }, 10000);
+
+  }
 
 }
 
