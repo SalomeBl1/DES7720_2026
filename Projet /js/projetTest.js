@@ -11,6 +11,7 @@ let dossiery = 70;
 let bodyPose;
 let poses = [];
 let connections = [];
+let pointsSmooth = [];
 
 
 
@@ -84,13 +85,26 @@ function draw() {
 
   // SECTION CORPS
 
+  //points of poses
+
   for (let pose of poses) {
-    for (let point of pose.keypoints) {
+    // for (let point of pose.keypoints) {
+    for (let i = 0; i < pose.keypoints.length; i++) {
+  let point = pose.keypoints[i];
 
       if (point.confidence > 0.2) {
 
         let x = width - point.x * width / cameraMain.width;
         let y = point.y * height / cameraMain.height;
+
+        if (!pointsSmooth[i]) {
+  pointsSmooth[i] = { x: x, y: y };
+}
+
+x = lerp(pointsSmooth[i].x, x, 0.2);
+y = lerp(pointsSmooth[i].y, y, 0.2);
+
+pointsSmooth[i] = { x: x, y: y };
 
         fill(255, 0, 255);
         noStroke();
@@ -99,28 +113,30 @@ function draw() {
       }
     }
 
-    // Loop through the "poses" array to fetch each detected pose.
-    for (let i = 0; i < poses.length; i++) {
-      let pose = poses[i];
-      // Iterate through the "connections" array to draw lines between keypoints.
-      for (let j = 0; j < connections.length; j++) {
-        let pointAIndex = connections[j][0];
-        let pointBIndex = connections[j][1];
-        let pointA = pose.keypoints[pointAIndex];
-        let pointB = pose.keypoints[pointBIndex];
-        // Only draw a line if both points have a 'confidence' greater than '0.1'.
-        if (pointA.confidence > 0.1 && pointB.confidence > 0.1) {
-          stroke(255, 0, 0);
-          strokeWeight(2);
-          // line(pointA.x, pointA.y, pointB.x, pointB.y);
-          line(
-            width - pointA.x * width / cameraMain.width,
-            pointA.y * height / cameraMain.height,
-            width - pointB.x * width / cameraMain.width,
-            pointB.y * height / cameraMain.height);
-        }
-      }
-    }
+
+    // LIGNES DU SQUELETTE
+
+for (let connexion of connections) {
+
+  let pointA = pose.keypoints[connexion[0]];
+  let pointB = pose.keypoints[connexion[1]];
+
+  if (pointA.confidence > 0.2 &&
+      pointB.confidence > 0.2 &&
+      pointsSmooth[connexion[0]] &&
+      pointsSmooth[connexion[1]]) {
+
+    stroke(255, 0, 0);
+    strokeWeight(2);
+
+    line(
+      pointsSmooth[connexion[0]].x,
+      pointsSmooth[connexion[0]].y,
+      pointsSmooth[connexion[1]].x,
+      pointsSmooth[connexion[1]].y
+    );
+  }
+}
 
   }
 
