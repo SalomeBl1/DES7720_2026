@@ -16,6 +16,7 @@ function demarrerMain() {
 
     // BODY POSE
     bodyPose.detectStart(cameraMain, gotPoses);
+    connections = bodyPose.getSkeleton(); 
 
     // HAND POSE
     modeleMain = ml5.handPose({

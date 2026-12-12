@@ -10,6 +10,8 @@ let dossiery = 70;
 
 let bodyPose;
 let poses = [];
+let connections = [];
+
 
 
 //________________
@@ -29,9 +31,12 @@ function preload() {
 
 function setup() {
   createCanvas(1556 / 1.5, 1011 / 1.5);
-  
+
   demarrerMain();
-  
+
+  // connections = bodyPose.getSkeleton(); 
+
+
 }
 
 //________________
@@ -70,28 +75,54 @@ function draw() {
 
   if (pince) {
     if (doigtX > dossierx && doigtX < dossierx + dossier.width && doigtY > dossiery && doigtY < dossiery + dossier.height) {
-    image(oops, width / 2, height / 2);
-  }
+      image(oops, width / 2, height / 2);
+    }
   }
 
   dessinerMain();
 
 
+  // SECTION CORPS
+
   for (let pose of poses) {
-  for (let point of pose.keypoints) {
+    for (let point of pose.keypoints) {
 
-    if (point.confidence > 0.2) {
+      if (point.confidence > 0.2) {
 
-      let x = width - point.x * width / cameraMain.width;
-      let y = point.y * height / cameraMain.height;
+        let x = width - point.x * width / cameraMain.width;
+        let y = point.y * height / cameraMain.height;
 
-      fill(255, 0, 255);
-      noStroke();
-      circle(x, y, 10);
+        fill(255, 0, 255);
+        noStroke();
+        circle(x, y, 10);
 
+      }
     }
+
+    // Loop through the "poses" array to fetch each detected pose.
+    for (let i = 0; i < poses.length; i++) {
+      let pose = poses[i];
+      // Iterate through the "connections" array to draw lines between keypoints.
+      for (let j = 0; j < connections.length; j++) {
+        let pointAIndex = connections[j][0];
+        let pointBIndex = connections[j][1];
+        let pointA = pose.keypoints[pointAIndex];
+        let pointB = pose.keypoints[pointBIndex];
+        // Only draw a line if both points have a 'confidence' greater than '0.1'.
+        if (pointA.confidence > 0.1 && pointB.confidence > 0.1) {
+          stroke(255, 0, 0);
+          strokeWeight(2);
+          // line(pointA.x, pointA.y, pointB.x, pointB.y);
+          line(
+            width - pointA.x * width / cameraMain.width,
+            pointA.y * height / cameraMain.height,
+            width - pointB.x * width / cameraMain.width,
+            pointB.y * height / cameraMain.height);
+        }
+      }
+    }
+
   }
-}
 
 }
 
@@ -102,9 +133,9 @@ function doigtPressed() {
 }
 
 function doigtReleased() {
- 
 
-}   
+
+}
 
 function gotPoses(results) {
   poses = results;
