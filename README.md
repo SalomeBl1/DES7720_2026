@@ -233,3 +233,18 @@ J'ai demandé de l'aide à chat pour m'aider à identifier les possibles erreurs
 J'ai réajouté variable, et fonctions petit à petit, et j'ai demandé de l'aide aussi pour aller détecter la position du corp dans la fonction "handCapture" du fichier main.  
 
 ça marche!!!!!!! J'envoie à Git.
+
+
+# Grande tirade 11 : Update projet 5
+## 11 décembre 2026
+
+J'ai ajouté les ligne du squelette et un lerp pour adoucir movement points et squelette.
+Maintenant je pense vouloir ajouter des états, au moins deux pour que le squelette se révèle une fois la première étape de la main passée. 
+Ensuite j'aimerais programmer que en utilisant les genous ou le pieds, le dossier puisse être ouvert. 
+
+TODO:
+
+1. Ajouter 2 états (début desktop, interaction souris, interaction main), et état 2 (fin : squelette apparait après 15secondes et dossier devient clickable pour finir mission.)
+
+2. Utiliser coordonnées genous et pieds pour accéder à la fin de la mission.
+
