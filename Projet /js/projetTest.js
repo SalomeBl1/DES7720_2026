@@ -6,7 +6,7 @@ let oops;
 
 
 let dossierx = 570;
-let dossiery = 70;
+let dossiery = 350;
 
 let bodyPose;
 let poses = [];
@@ -65,7 +65,7 @@ function debut() {
 
 
   // BOUTON
-  image(dossier, dossierx, dossiery, width / 4, height / 4);
+  image(dossier, dossierx, dossiery, width / 2, height / 2);
 
 
   // SECTION SOURIS
