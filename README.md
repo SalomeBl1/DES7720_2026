@@ -261,3 +261,18 @@ Pour le faire, j'avais essayé la condition ci-dessous, mais elle ne marche pas 
     state = "debut";
   }
 
+# Grande tirade 12 : Retour projet
+## 14 décembre 2026
+
+Lors de la présenation, j'ai eu plusieurs retours intéréssants:
+
+- en utilisant l'environnement Mac, rester fidèle au style de l'interface. Notament les messages dans des fenêtres pop-ups.
+- chat 404 aide peut-être pas à comprendre "pas de souris"? Quoi que le feedback est très réactif. Peut-être changer l'image pour interdiction de souris.
+- donner plus de feedback visuel pour ouvrir le dossier ou ne pas réussir à ouvrir le dossier. 
+- peut-etre donner d'autre indice visuel pour faire reculer l'utilisateur : utiliser un floutage ou oppacité mappé sur la distance entre la personne et l'écran. Cela pourrait etre un indicatuer physique de où se placer.
+- développer le jeu? peut-etre developper narratif ... 
+
+Narratif : Projet à finir? quand on ouvre le dossier, tu fais une tache qui en déclenche un autre etc todo list infini? Peut-etre que s'il y a un compteur te donnant un temps limite et te fatigant beaucoup plus vite... Cela te donnerait envie de te reposer. 
+
+comment faire en sorte que l'utilisateur veuille fermer son écran?
+

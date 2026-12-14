@@ -1,7 +1,7 @@
 let desktop1;
 let dossier;
 let bravo;
-let chat404;
+let souris;
 let oops;
 
 
@@ -14,7 +14,8 @@ let connections = [];
 let pointsSmooth = [];
 
 let state = "debut";
-
+let mouseHasMoved = false;
+let timer = 3;
 let piedX = 0;
 let piedY = 0;
 let genouX = 0;
@@ -25,7 +26,7 @@ let genouY = 0;
 
 function preload() {
   desktop1 = loadImage("./assets/images/desktop1.png");
-  chat404 = loadImage("./assets/images/chat404.png");
+  souris = loadImage("./assets/images/souris.png");
   dossier = loadImage("./assets/images/dossierMission.png");
   bravo = loadImage("./assets/images/bravo.gif");
   oops = loadImage("./assets/images/ooops.jpg");
@@ -67,25 +68,41 @@ function debut() {
   // BOUTON
   image(dossier, dossierx, dossiery, width / 2, height / 2);
 
+  
 
   // SECTION SOURIS
 
-  if (mouseX !== pmouseX || mouseY !== pmouseY) {
-    image(chat404, 0, 0, width, height);
+  //mouse Move...
 
-  }
-  else {
-    image(desktop1, 0, 0, width, height);
-    image(dossier, dossierx, dossiery, width / 4, height / 4);
-  }
+  // if(mouseHasMoved){
+  
+  // //  image(souris, 0, 0, width, height);
+  //    noCursor(); 
+  // }
 
-  if (mouseIsPressed) {
-    image(chat404, 0, 0, width, height);
-  }
 
   if (mouseX !== pmouseX || mouseY !== pmouseY) {
-    noCursor(); // Cache le curseur pendant le mouvement
+    timer = 3;
+  } else {
+    timer = timer - 0.1;
   }
+
+  if (timer > 0){
+    image(souris, 0,0, width, height);
+    console.log(timer)
+  }
+  // else {
+  //   image(desktop1, 0,0);
+  //   image(dossier, dossierx, dossiery, width / 4, height / 4);
+  // }
+
+  // if (mouseIsPressed) {
+  //   image(souris, 0, 0, width, height);
+  // }
+
+  // if (mouseX !== pmouseX || mouseY !== pmouseY) {
+  //   noCursor(); // Cache le curseur pendant le mouvement
+  // }
 
 
   // SECTION MAIN
@@ -98,6 +115,14 @@ function debut() {
 
   dessinerMain();
 }
+
+function mouseMoved() {
+    timer = 3;
+  }
+
+  function mousePressed() {
+    // image(souris, 0, 0, width, height);
+  }
 
 function fin() {
 
@@ -112,7 +137,7 @@ function fin() {
   // SECTION SOURIS
 
   if (mouseX !== pmouseX || mouseY !== pmouseY) {
-    image(chat404, 0, 0, width, height);
+    image(souris, 0, 0, width, height);
 
   }
   else {
@@ -258,7 +283,7 @@ function doigtReleased() {
 
 function gotPoses(results) {
   poses = results;
-  console.log(poses);
+  // console.log(poses);
 }
 
 
