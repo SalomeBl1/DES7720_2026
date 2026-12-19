@@ -269,7 +269,7 @@ Lors de la présenation, j'ai eu plusieurs retours intéréssants:
 - en utilisant l'environnement Mac, rester fidèle au style de l'interface. Notament les messages dans des fenêtres pop-ups.
 - chat 404 aide peut-être pas à comprendre "pas de souris"? Quoi que le feedback est très réactif. Peut-être changer l'image pour interdiction de souris.
 - donner plus de feedback visuel pour ouvrir le dossier ou ne pas réussir à ouvrir le dossier. 
-- peut-etre donner d'autre indice visuel pour faire reculer l'utilisateur : utiliser un floutage ou oppacité mappé sur la distance entre la personne et l'écran. Cela pourrait etre un indicatuer physique de où se placer.
+- peut-etre donner d'autres indices visuels pour faire reculer l'utilisateur : utiliser un floutage ou oppacité mappé sur la distance entre la personne et l'écran. Cela pourrait etre un indicatuer physique de où se placer.
 - développer le jeu? peut-etre developper narratif ... 
 
 Narratif : Projet à finir? quand on ouvre le dossier, tu fais une tache qui en déclenche un autre etc todo list infini? Peut-etre que s'il y a un compteur te donnant un temps limite et te fatigant beaucoup plus vite... Cela te donnerait envie de te reposer. 
@@ -295,6 +295,8 @@ Avant de continuer, j'ai voulu simplifier mon code et séparer le fichier js cor
 
 En fait je suis revenue en arrière avec mon code compliqué mais fonctionnel pour éviter de remplacer mon code au complet. Je vais d'abord essayer de faire apparaitre le squelette.
 
+Je vais retirer l'interaction avec la main car c'est l'étape permettant de faire reculer l'utilisateur. Celle-ci est remplacée par le floutage.
+
 J'ai ajouté. if flou === 0 alors la fonction fin est déclenchée et le squelette s'active. 
 
 J'ai ajouté un texte " utiliser genou et pried droit" présent en tout temps dans la fonction fin. 
@@ -302,3 +304,31 @@ J'ai ajouté un texte " utiliser genou et pried droit" présent en tout temps da
 J'ai grossit les lignes du squelette, retiré les points pour qu'on voit plus facilement la silouette qui ne ressemblait pas si facilement à un squelette avant. j'ai masqué des points 1 à 5 et laisser apparaitre juste le nez et trés gros pour que ça ait l'air d'une tête. 
 
 J'aimerais maintenant ajouter une animation du dossier qui s'ouvre. 
+
+
+L'interaction fonctionne. 
+
+
+----
+
+Quelle est mon intention de départ avec ce projet ? 
+
+À la base je voulais imaginer un monde où le travail à l'ordinateur pourrait être plus physique, permettre à nos corps de bouger ou même de danser! 
+
+Dans un idéal, j'aimerais pousser mon projet plus loin pour que l'ouverture du dossier enclenche perpétuellement le mode corps comme curseur pour qu'après cela, tout notre travail d'ordinateur doivent être continué avec ce mode. 
+
+J'aurais aimé pousser cette idée plus loin en donnant plus d'étapes à la mission pour donner une idée de comment ça pourrait se passer. Exemple, le dossier mission ouvre 5 fenetres virus à fermer au plus vite avec un compteur de 1 min faisant le décompte. 
+
+J'aurais aimé dans ce cadre là développer la chorégraphie pour que toutes les actions se passant dans le bas de l'écran peuvent se faire avec les coudes et les actions en hau avec les genous. Ou bien que les parties du corps pouvant déclencher les actions changent de manière aléatoire.
+
+
+---
+Ce projet d'interaction serait une simulation d'une introduction d'un virus installé sur tous les ordinateurs de la compagnie:
+
+Je verrais bien cette interaction installée comme un poisson d'avril sur tous les ordinateurs d'une compagnie (genre une banque), où un matin, tous les employés démarrent leurs ordinateurs et voient tout flou. Puis après avoir réussi la première mission, peut-être que le message sortant du dossier mission à compléter pourrait inscrire simplement : 
+"Onbording réussi! Vous allez maintenant pouvoir continuer votre travail ainsi."
+Et là tous les employés devraient travailler de cette méthode toute la journée. 
+---
+
+Pour mon interaction, le floutage se désactive assez vite, mais dans un monde idéal j'aurais un capteur de distance pour que les employés doivent rester au moins à 2M50 de leurs écrans. 
+
