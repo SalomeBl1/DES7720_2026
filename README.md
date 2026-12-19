@@ -276,3 +276,6 @@ Narratif : Projet à finir? quand on ouvre le dossier, tu fais une tache qui en 
 
 comment faire en sorte que l'utilisateur veuille fermer son écran?
 
+# Grande tirade 12 : update projet
+## 19 décembre 2026
+

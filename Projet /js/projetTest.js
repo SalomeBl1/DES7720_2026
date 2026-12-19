@@ -21,17 +21,22 @@ let piedY = 0;
 let genouX = 0;
 let genouY = 0;
 
+let modele; //depthEstimation
+let flou = 20; //map à la profondeur
+
 
 //________________
 
 function preload() {
   desktop1 = loadImage("./assets/images/desktop1.png");
-  souris = loadImage("./assets/images/souris.png");
+  souris = loadImage("./assets/images/souris4.png");
   dossier = loadImage("./assets/images/dossierMission.png");
   bravo = loadImage("./assets/images/bravo.gif");
   oops = loadImage("./assets/images/ooops.jpg");
 
   bodyPose = ml5.bodyPose();
+  modele = ml5.depthEstimation();
+
 
 }
 
@@ -42,9 +47,28 @@ function setup() {
 
   demarrerMain();
 
+  // Activer la caméra sans afficher la vidéo.
+  let video = createCapture(VIDEO);
+  video.size(320, 240);
+  video.hide();
+
+  // Mesurer la profondeur en continu.
+  modele.estimateStart(video, ajusterFlou);
+
   // connections = bodyPose.getSkeleton(); 
 
 
+}
+
+function ajusterFlou(resultat) {
+  // Lire la profondeur au centre de la vidéo.
+  let profondeur = resultat.getDepthAt(160, 120);
+
+  // Si la profondeur vaut 0, garder le dernier flou.
+  if (profondeur > 0) {
+    // Plus on recule, moins la photo est floue.
+    flou = map(profondeur, 0.5, 0.67, 20, 0, true);
+  }
 }
 
 function draw() {
@@ -60,26 +84,27 @@ function draw() {
 
 //________________
 
+
+
 function debut() {
   // BACKGROUND
   image(desktop1, 0, 0, width, height);
 
+    // BOUTON
+  image(dossier, dossierx, dossiery, width / 4, height / 4);
 
-  // BOUTON
-  image(dossier, dossierx, dossiery, width / 2, height / 2);
 
-  
+  // FLOU
+
+    // Appliquer le flou si nécessaire.
+  if (flou > 0) {
+    filter(BLUR, flou);
+  }
+
+
+
 
   // SECTION SOURIS
-
-  //mouse Move...
-
-  // if(mouseHasMoved){
-  
-  // //  image(souris, 0, 0, width, height);
-  //    noCursor(); 
-  // }
-
 
   if (mouseX !== pmouseX || mouseY !== pmouseY) {
     timer = 3;
@@ -88,7 +113,7 @@ function debut() {
   }
 
   if (timer > 0){
-    image(souris, 0,0, width, height);
+    image(souris, 300,180, 964 / 2,800/2);
     console.log(timer)
   }
   // else {
@@ -115,6 +140,7 @@ function debut() {
 
   dessinerMain();
 }
+//________________________________________
 
 function mouseMoved() {
     timer = 3;
@@ -123,6 +149,8 @@ function mouseMoved() {
   function mousePressed() {
     // image(souris, 0, 0, width, height);
   }
+
+//________________________________________
 
 function fin() {
 

@@ -1,6 +1,6 @@
 let photo;
-let modele;
-let flou = 20;
+let modele; //depthEstimation
+let flou = 20; //map à la profondeur
 
 function preload() {
   // Charger la photo et le modèle de profondeur.
