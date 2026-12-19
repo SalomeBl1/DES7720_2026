@@ -2,8 +2,6 @@ let desktop1;
 let dossier;
 let bravo;
 let souris;
-let oops;
-
 
 let dossierx = 570;
 let dossiery = 350;
@@ -15,6 +13,7 @@ let pointsSmooth = [];
 
 let state = "debut";
 let mouseHasMoved = false;
+
 let timer = 3;
 let piedX = 0;
 let piedY = 0;
@@ -85,24 +84,23 @@ function draw() {
 //________________
 
 
-
 function debut() {
   // BACKGROUND
   image(desktop1, 0, 0, width, height);
 
-    // BOUTON
+  // BOUTON
   image(dossier, dossierx, dossiery, width / 4, height / 4);
 
 
   // FLOU
-
     // Appliquer le flou si nécessaire.
   if (flou > 0) {
     filter(BLUR, flou);
   }
 
-
-
+  if (flou === 0) {
+  state = "fin";
+  }
 
   // SECTION SOURIS
 
@@ -116,29 +114,19 @@ function debut() {
     image(souris, 300,180, 964 / 2,800/2);
     console.log(timer)
   }
-  // else {
-  //   image(desktop1, 0,0);
-  //   image(dossier, dossierx, dossiery, width / 4, height / 4);
-  // }
-
-  // if (mouseIsPressed) {
-  //   image(souris, 0, 0, width, height);
-  // }
-
-  // if (mouseX !== pmouseX || mouseY !== pmouseY) {
-  //   noCursor(); // Cache le curseur pendant le mouvement
-  // }
-
 
   // SECTION MAIN
 
-  if (pince) {
-    if (doigtX > dossierx && doigtX < dossierx + dossier.width && doigtY > dossiery && doigtY < dossiery + dossier.height) {
-      image(oops, width / 2, height / 2);
-    }
-  }
+  // if (pince) {
+  //   if (doigtX > dossierx && doigtX < dossierx + dossier.width && doigtY > dossiery && doigtY < dossiery + dossier.height) {
+  //     image(oops, width / 2, height / 2);
+  //   }
+  // }
 
-  dessinerMain();
+  // dessinerMain();
+
+  //SECTION CORPS : une fois que utilisateur est à la distance ou il peut voir pendant 2 secondes, son squelette apparait.
+
 }
 //________________________________________
 
@@ -161,20 +149,29 @@ function fin() {
   // BOUTON
   image(dossier, dossierx, dossiery, width / 4, height / 4);
 
+    // INDICATION
+    fill(255, 0, 0); 
+    noStroke(); 
+    textSize(38); 
+    text("UTILISE TON GENOU OU TON PIED DROIT", 140, 100); 
 
   // SECTION SOURIS
 
   if (mouseX !== pmouseX || mouseY !== pmouseY) {
-    image(souris, 0, 0, width, height);
+    image(souris, 300,180, 964 / 2,800/2);
 
   }
   else {
     image(desktop1, 0, 0, width, height);
     image(dossier, dossierx, dossiery, width / 4, height / 4);
+    fill(255, 0, 0); 
+    noStroke(); 
+    textSize(38); 
+    text("UTILISE TON GENOU OU TON PIED DROIT", 140, 100); 
   }
 
   if (mouseIsPressed) {
-    image(chat404, 0, 0, width, height);
+    image(souris, 0, 0, width, height);
   }
 
   if (mouseX !== pmouseX || mouseY !== pmouseY) {
@@ -184,7 +181,7 @@ function fin() {
 
   // SECTION CORPS
 
-  //points of poses
+  //points of poses -- dessiner les points du squelette
 
   for (let pose of poses) {
     // for (let point of pose.keypoints) {
@@ -205,17 +202,33 @@ function fin() {
 
         pointsSmooth[i] = { x: x, y: y };
 
-        fill(255, 0, 255);
-        noStroke();
-        circle(x, y, 10);
+        // fill(255, 0, 255);
+        // noStroke();
+        // circle(x, y, 10);
 
       }
     }
 
+    if (pointsSmooth[0] && pose.keypoints[0].confidence > 0.2) {
 
-    // LIGNES DU SQUELETTE
+  noStroke();
+  fill(0, 0, 0);
+
+  circle(
+    pointsSmooth[0].x,
+    pointsSmooth[0].y,
+    120
+  );
+}
+
+
+    // dessiner LIGNES DU SQUELETTE
 
     for (let connexion of connections) {
+
+       if (connexion[0] < 5 || connexion[1] < 5) {
+    continue;
+  }
 
       let pointA = pose.keypoints[connexion[0]];
       let pointB = pose.keypoints[connexion[1]];
@@ -225,8 +238,9 @@ function fin() {
         pointsSmooth[connexion[0]] &&
         pointsSmooth[connexion[1]]) {
 
-        stroke(255, 0, 0);
-        strokeWeight(2);
+        stroke(0, 0, 0);
+        strokeWeight(35);
+        strokeCap(ROUND);
 
         line(
           pointsSmooth[connexion[0]].x,
@@ -236,19 +250,19 @@ function fin() {
         );
       }
     }
-
+      //PIED DROIT
     if (pointsSmooth[16]) {
       piedX = pointsSmooth[16].x;
       piedY = pointsSmooth[16].y;
     }
-
+      //GENOU DROIT
     if (pointsSmooth[14]) {
       genouX = pointsSmooth[14].x;
       genouY = pointsSmooth[14].y;
     }
 
 
-  // INTERACTION CORPS
+  // INTERACTION CORPS - pied ou genou qui touche zone déclenche image
 
     if (poses.length > 0 && poses[0].keypoints[16].confidence > 0.2) {
 
@@ -280,29 +294,33 @@ function fin() {
 
 //_______________
 
-function doigtPressed() {
 
-  if (state === "debut") {
 
-    if (doigtX > dossierx &&
-      doigtX < dossierx + width / 4 &&
-      doigtY > dossiery &&
-      doigtY < dossiery + height / 4) {
+// function doigtPressed() {
 
-      setTimeout(function () {
-        state = "fin";
-      }, 5000);
+//   if (state === "debut") {
 
-    }
-    } else if (state === "fin") {
+    
 
-    setTimeout(function () {
-      state = "debut";
-    }, 10000);
+//     if (doigtX > dossierx &&
+//       doigtX < dossierx + width / 4 &&
+//       doigtY > dossiery &&
+//       doigtY < dossiery + height / 4) {
 
-  }
+//       // setTimeout(function () {
+//         state = "fin";
+//       // }, 5000);
 
-}
+//     }
+//     } else if (state === "fin") {
+
+//     // setTimeout(function () {
+//       state = "debut";
+//     // }, 10000);
+
+//   }
+
+// }
 
 function doigtReleased() {
 
@@ -314,5 +332,170 @@ function gotPoses(results) {
   // console.log(poses);
 }
 
+// ------- chat gpt
 
+// let desktop1;
+// let dossier;
+// let bravo;
+// let souris;
+// let oops;
+// let chat404;
 
+// let dossierx = 570;
+// let dossiery = 350;
+
+// let state = "debut";
+// let timer = 3;
+
+// // ______________________________
+// // PRELOAD
+
+// function preload() {
+
+//   desktop1 = loadImage("./assets/images/desktop1.png");
+//   souris = loadImage("./assets/images/souris4.png");
+//   dossier = loadImage("./assets/images/dossierMission.png");
+//   bravo = loadImage("./assets/images/bravo.gif");
+//   oops = loadImage("./assets/images/ooops.jpg");
+//   chat404 = loadImage("./assets/images/chat404.png");
+
+//   // CORPS
+//   chargerCorps();
+
+//   // DEPTH
+//   chargerDepth();
+// }
+
+// // ______________________________
+// // SETUP
+
+// function setup() {
+
+//   createCanvas(1556 / 1.5, 1011 / 1.5);
+
+//   // MAIN
+//   demarrerMain();
+
+//   // CORPS
+//   demarrerCorps();
+
+//   // DEPTH
+//   let video = createCapture(VIDEO);
+//   video.size(320, 240);
+//   video.hide();
+
+//   demarrerDepth(video);
+// }
+
+// // ______________________________
+// // DRAW
+
+// function draw() {
+
+//   if (state === "debut") {
+//     debut();
+
+//   } else if (state === "fin") {
+//     fin();
+//   }
+// }
+
+// // ______________________________
+// // DEBUT
+
+// function debut() {
+
+//   // BACKGROUND
+//   image(desktop1, 0, 0, width, height);
+
+//   // BOUTON
+//   image(dossier, dossierx, dossiery, width / 4, height / 4);
+
+//   // DEPTH
+//   dessinerDepth();
+
+//   // SOURIS
+//   if (mouseX !== pmouseX || mouseY !== pmouseY) {
+//     timer = 3;
+//     noCursor();
+//   } else {
+//     timer = timer - 0.1;
+//     noCursor();
+//   }
+
+//   if (timer > 0) {
+//     image(souris, 300, 180, 964 / 2, 800 / 2);
+//     noCursor();
+//   }
+
+//   // if (fou === 1) {
+//   //   dessinerCorps();
+//   //   }
+
+//   // MAIN
+//   // dessinerMain();
+// }
+
+// // ______________________________
+// // FIN
+
+// function fin() {
+
+//   // BACKGROUND
+//   image(desktop1, 0, 0, width, height);
+
+//   // BOUTON
+//   image(dossier, dossierx, dossiery, width / 4, height / 4);
+
+//   // SOURIS
+//   if (mouseX !== pmouseX || mouseY !== pmouseY) {
+//     image(souris, 0, 0, width, height);
+//     noCursor();
+//   }
+
+//   if (mouseIsPressed) {
+//     image(chat404, 0, 0, width, height);
+//   }
+
+//   // CORPS
+//   dessinerCorps();
+//   interactionCorps();
+// }
+
+// // ______________________________
+// // INTERACTION SOURIS
+
+// function mouseMoved() {
+//   timer = 3;
+// }
+
+// // ______________________________
+// // INTERACTION MAIN
+
+// function doigtPressed() {
+
+//   if (state === "debut") {
+
+//     if (
+//       doigtX > dossierx &&
+//       doigtX < dossierx + width / 4 &&
+//       doigtY > dossiery &&
+//       doigtY < dossiery + height / 4
+//     ) {
+
+//       setTimeout(function () {
+//         state = "fin";
+//       }, 5000);
+//     }
+
+//   } else if (state === "fin") {
+
+//     setTimeout(function () {
+//       state = "debut";
+//     }, 10000);
+//   }
+// }
+
+// function doigtReleased() {
+
+// }

@@ -279,3 +279,26 @@ comment faire en sorte que l'utilisateur veuille fermer son écran?
 # Grande tirade 12 : update projet
 ## 19 décembre 2026
 
+j'ai ajouté le floutage, je suis contente d'avoir réussi à l'insérer dans le code sans faire bogguer autre chose et que ça focntionne du premier coup. 
+
+Maintenant je vais retirer la main. Ce que je vais tester : 
+
+Pour la section CORPS dans DÉBUT: une fois que utilisateur est à la distance où il peut voir pendant 2 secondes, son squelette apparait, et il tentera d'ouvrir le dossier. Peut-etre qu'en même temps que le squelette pourrait apparaitre un message indiquant qu'il ne peut que utiliser ses pieds et ses genous pour continuer.
+
+Étapes :
+
+- faire apparaitre le squelette une fois qu'il est à bonne distance ----- if flou === 1 then show squelette?
+
+- et en meme temps, faire apparaitre un message indicatif.
+
+Avant de continuer, j'ai voulu simplifier mon code et séparer le fichier js corps pour appeler les fonction dans code principale sans y insérer le code au complet. Je voulais faire le meme exercice pour depth, et donc j'ai modifié les fichiers code de corps et de depth. Pour cela je me suis aidée de chat gpt. 
+
+En fait je suis revenue en arrière avec mon code compliqué mais fonctionnel pour éviter de remplacer mon code au complet. Je vais d'abord essayer de faire apparaitre le squelette.
+
+J'ai ajouté. if flou === 0 alors la fonction fin est déclenchée et le squelette s'active. 
+
+J'ai ajouté un texte " utiliser genou et pried droit" présent en tout temps dans la fonction fin. 
+
+J'ai grossit les lignes du squelette, retiré les points pour qu'on voit plus facilement la silouette qui ne ressemblait pas si facilement à un squelette avant. j'ai masqué des points 1 à 5 et laisser apparaitre juste le nez et trés gros pour que ça ait l'air d'une tête. 
+
+J'aimerais maintenant ajouter une animation du dossier qui s'ouvre. 
