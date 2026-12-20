@@ -42,7 +42,7 @@ function preload() {
   desktop1 = loadImage("./assets/images/desktop1.png");
   souris = loadImage("./assets/images/souris4.png");
   dossier = loadImage("./assets/images/dossierMission.png");
-  bravo = loadImage("./assets/images/bravo.gif");
+  bravo = loadImage("./assets/images/bravo1.png");
   oops = loadImage("./assets/images/ooops.jpg");
 
   bodyPose = ml5.bodyPose();
@@ -278,7 +278,7 @@ function fin() {
         piedY > dossiery &&
         piedY < dossiery + height / 4) {
 
-        image(bravo, width / 2, height / 2);
+        image(bravo, width / 4, height / 4);
 
       }
     }
@@ -307,8 +307,8 @@ function fin() {
 
       image(
         bravo, x, y,
-        bravo.width * animation,
-        bravo.height * animation
+        bravo.width/3 * animation,
+        bravo.height/3 * animation
       );
     }
   }
