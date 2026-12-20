@@ -332,3 +332,9 @@ Et là tous les employés devraient travailler de cette méthode toute la journ�
 
 Pour mon interaction, le floutage se désactive assez vite, mais dans un monde idéal j'aurais un capteur de distance pour que les employés doivent rester au moins à 2M50 de leurs écrans. 
 
+# SCHEMA PROJET
+## 20 décembre 2026
+
+! [Schema illustrant le projet image 1 : bureaux vides, virus installé] (shema-projetFinal31.png)
+! [Schema illustrant le projet image 2 : Employés arrivent au bureau et découvrent le virus sur leurs écrans] (shema-projetFinal32.png)
+! [Schema illustrant le projet image 3 : Employés bougent toute la journée] (shema-projetFinal33.png)
