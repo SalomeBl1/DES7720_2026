@@ -276,7 +276,7 @@ Narratif : Projet à finir? quand on ouvre le dossier, tu fais une tache qui en 
 
 comment faire en sorte que l'utilisateur veuille fermer son écran?
 
-# Grande tirade 12 : update projet
+# Grande tirade 12 : DERNIERS UPDATES ET RÉFLÉXIONS
 ## 19 décembre 2026
 
 j'ai ajouté le floutage, je suis contente d'avoir réussi à l'insérer dans le code sans faire bogguer autre chose et que ça focntionne du premier coup. 
@@ -338,3 +338,8 @@ Pour mon interaction, le floutage se désactive assez vite, mais dans un monde i
 ! [Schema illustrant le projet image 1 : bureaux vides, virus installé] (shema-projetFinal31.png)
 ! [Schema illustrant le projet image 2 : Employés arrivent au bureau et découvrent le virus sur leurs écrans] (shema-projetFinal32.png)
 ! [Schema illustrant le projet image 3 : Employés bougent toute la journée] (shema-projetFinal33.png)
+
+# TEST PROJET
+## 20 décembre 2026
+
+Qu’avez-vous observé ? Qu’avez-vous changé ou conservé, et pourquoi ? Terminez par un bilan de la friction, de ses effets et de ses limites.
