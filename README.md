@@ -335,17 +335,25 @@ Pour mon interaction, le floutage se désactive assez vite, mais dans un monde i
 # SCHEMA PROJET
 ## 20 décembre 2026
 
-![Schema illustrant le projet image 1 : bureaux vides, virus installé](Projet/assets/images/shema-projetFinal31.png)
-![Schema illustrant le projet image 2 : Employés arrivent au bureau et découvrent le virus sur leurs écrans](Projet/assets/images/shema-projetFinal32.png)
-![Schema illustrant le projet image 3 : Employés bougent toute la journée](./Projet/assets/images/shema-projetFinal33.png);
+Schema - image 1 : bureaux vides, virus installé
+![Schema illustrant le projet image 1 : bureaux vides, virus installé](schema-projetFinal31.png) 
+
+Schema - image 2 : Employés arrivent au bureau et découvrent le virus sur leurs écrans
+![Schema illustrant le projet image 2 : Employés arrivent au bureau et découvrent le virus sur leurs écrans](schema-projetFinal32.png) 
+
+Schema - image 3 : Employés bougent toute la journée
+![Schema illustrant le projet image 3 : Employés bougent toute la journée](schema-projetFinal34.png)
+
+Informations sur les images : 
+Le visuel de base est une image existente qui a été généré par l'IA trouvée sur Pinterest.
+Je l'ai prise et modifier pour illustrer mon concept en la croupant, et en insérant mon contenu sur les écrans, et retirant des humains et en changeant la position des humains. Ces exécutions de tâches ont été faites sur chat gpt et photoshop. 
 
 
 # TEST PROJET
 ## 20 décembre 2026
 
-Qu’avez-vous observé ? Qu’avez-vous changé ou conservé, et pourquoi ? Terminez par un bilan de la friction, de ses effets et de ses limites.
-
 La démonstration en classe de lundi 14 décembre a été pour moi le moment où j'ai reçu le plus de feedback et que j'ai modifié certaines choses (mentionnées ci-dessus), notamment :
+
 - aller au bout de la direction visuel MAC
 - changer mes images pour qu'elles donnent plus d'indice sur le jeu
 - donner plus de feedback visuel pour ouvrir le dossier. 
@@ -359,31 +367,41 @@ J'ai noté devoir rafraichir la page au moment ou elle arrive devant l'écran ca
 
 2. LE FLOU POUR ÉTABLIR LA DISTANCE
 
-Pendant les deux tests, l'étape du flou est passée trop vite. En reculant la tête, Jeanne a désactivé le mode flou. Elle m'a dit par la suite qu'elle se souvenait pas vraiement de cette étape. Je me suis dit que pour le jeu tel qu'il est actuellement, il ne devrait peut-être pas y avoir d'état pour permettre que si la personne se rerapproche après avoir débloqué le squelette, le flou reapparaisse. Cela obligerait à rester à distance.
+Pendant les deux tests, l'étape du flou est passée trop vite. En reculant la tête, Jeanne a désactivé le mode flou. Elle m'a dit par la suite qu'elle se souvenait pas vraimement de cette étape. Je me suis dit que pour le jeu tel qu'il est actuellement, il ne devrait peut-être pas y avoir d'état pour permettre que si la personne se rerapproche après avoir débloqué le squelette, le flou reapparaisse. Cela obligerait à rester à distance.
 
 J'aimerais aussi allonger le champs de profondeur pour éviter la triche, et pour permettre encore plus d'éloignement de l'écran. Aussi, j'ai noté qu'en s'écartant à droite ou à gauche de la caméra, on peut passer au niveau suivant facilement. J'imagine qu'un capteur de distance me permettrait de solutionner ces deux problèmes, et par la même occasion de faire reculer encore plus les utilisateurs. 
+
+L'utilisation du floutage montre quand même que lorsque les utilisatrices bougent, le flou aussi et donc indique simplement qu'en reculant le flou se dissipe. Cela marche comme preuve de concept, et avec un capteur de distance, on obtiendrait des résultats plus intéréssants. 
 
 3. INTERACTION AVEC LE SQUELETTE
 
 Une fois le squelette débloqué, dans les deux cas, il y a un moment découverte comme devant un mirroir de la réaction du squelette à l'écran par rapport au mouvement. L'indication en rouge est très importante et a été un changement clef car c'est comme ça que rapidement les deux utilisatrices savaient ce qu'elles devaient faire pour compléter la mission. Assez vite, les utilisatrices ont cherché avec des positions étranges pour atteindre le dossier. Cela était mon objectif, mais je pense que ça aurait pu durer plus longtemps.
 
-On voit dans la photo que Marion teste de rester sur sa chaise pour finir le jeu, mais que finalement elle a quand même dû se lever et étirer sa jambe pour réussir la mission. De ce point de vue là j'étais satisfaite!
+Jeanne tente d'ouvrir le dossier avec le genou assise sur sa chaise.
+![Jeanne tente d'ouvrir le dossier avec le genou assise sur sa chaise](jeanne1-1.jpeg) 
+Jeanne se met debout et découvre son squelette à l'écran.
+![Jeanne se met debout et découvre son squelette à l'écran](jeanne2-1.jpeg) 
+Jeanne tente d'ouvrir le dossier avec le genou une fois debout.
+![Jeanne tente d'ouvrir le dossier avec le genou une fois debout](jeanne3-1.jpeg) 
 
-![Marion tente d'ouvrir le dossier avec le genou assise sur sa chaise](Projet/assets/images/marion1.jpg)
-![Marion essaye de prendre plus de hauteur pour que son squelette soit détecté pour pouvoir ouvrir le dossier avec le genou sans trop se reculer](Projet/assets/images/marion2.jpg)
+Marion tente d'ouvrir le dossier avec le genou assise sur sa chaise.
+![Marion tente d'ouvrir le dossier avec le genou assise sur sa chaise](marion1-1.jpeg) 
+![Marion tente d'ouvrir le dossier avec le genou assise sur sa chaise](marion2-1.jpeg) 
+Marion essaye de prendre plus de hauteur pour que son squelette soit détecté pour pouvoir ouvrir le dossier avec le genou sans trop se reculer.
+![Marion essaye de prendre plus de hauteur pour que son squelette soit détecté pour pouvoir ouvrir le dossier avec le genou sans trop se reculer](marion3-1.jpeg)
 
-![Jeanne tente d'ouvrir le dossier avec le genou assise sur sa chaise](Projet/assets/images/jeanne1.jpg)
-![Jeanne se met debout et découvre son squelette à l'écran](Projet/assets/images/jeanne2.jpg)
-![Jeanne tente d'ouvrir le dossier avec le genou une fois debout](Projet/assets/images/jeanne3.jpg)
+On voit dans les photos que Jeanne et Marion testent de rester sur sa chaise pour finir le jeu, mais que finalement elles ont quand même dû se lever et s'étirer ou bouger pour réussir la mission. De ce point de vue là j'étais satisfaite!
 
 
 4. FIN
 
-Sans donner d'indication, les deux utilisatrices se sont rendues jusqu'au bout du jeu et ont trouvé ça amusant. Elles m'ont demandé par la suite si c'était fini. Elles s'attendaient à plus d'épreuves. Mon concept actuel est clairement une prémice d'un mini jeu comme proposé dans mon schéma. Idéalement je pourrais créer la suite avec une épreuve stressante dans le genre "vous avez 30 secondes pour fermer les pop-ups /VIRUS avec les genous". Cela donnerait une vraie mission à compléter.
+Sans donner d'indication, les deux utilisatrices se sont rendues jusqu'au bout du jeu rapidement et ont trouvé ça amusant. Elles m'ont demandé par la suite si c'était fini. Elles s'attendaient à plus d'épreuves. Mon concept actuel est clairement une prémice d'un mini jeu, ou d'un scénario virus dans une compagnie comme proposé dans mon schéma. 
 
-Je pars du principe que ce développement d'interaction est plutôt une preuve de concept. 
+Pour simuler le scénario de l'entreprise, je pourrais créer la suite avec une épreuve stressante dans le genre "vous avez 30 secondes pour fermer les pop-ups /VIRUS avec les genous". Cela donnerait une vraie mission à compléter.
 
 
 BILAN DE FRICTION
 
-J'ai beaucoup aimé travailler avec cette approche de la friction, cependant ça demande une plus grande réfléxion UX que d'habitude. Comme on va à contre courant des habitudes, des interfaces et interactions attendues, ça demande de prévoir pour garder l'utilisateur jusqu'au bout de l'expérience. 
+J'ai beaucoup aimé travailler avec l'approche de la friction, cependant ça demande une plus grande réfléxion UX que d'habitude. Comme on va à contre courant des habitudes et des interfaces habituelles, ça demande plus de prévisibilité des possibles réactions des utilisateurs.rices pour garder les jusqu'au bout de l'expérience et réaliser les effets désirés. 
+
+La friction que je visais avec mon jeu était surtout l'interaction par le corps et le mouvement dans une interface qui normalement demande presque aucun mouvement 
