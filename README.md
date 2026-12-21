@@ -39,11 +39,7 @@ IDÉES POUR MON PROJET
 Peut-être qu'il y a un besoin d'avertir mais on a peur de déranger alors on ne l'appuira pas... Et si..... Appuyer sur le bouton te donne un bisou? 
 Attention danger de recevoir de l'affection! 
 
-image
-
 - j'adore aussi l'idée d'avoir un ordinateur anti-ordinateur. Le plus loin de l'écran, le mieux ça fonctionne. Exemple : à moins de 50sm - ERREUR 404. À moins de 1 M, ça disparait tranquillement pas vite. À plus de deux mètres tu accèdes enfin au desktop! Et là, il pourrait y avoir une mission à faire... ouvrir un dossier important avec le pied?
-
-image
 
 - j'aime aussi l'idée d'explorer l'inverse des réseaux sociaux. Genre des images totalement random qui appraraissent à chaque interaction. Plus tu cliques plus tu t'expose à du contenu innatendu que tu ne veux pas nécéssairement voir. Cela explore notre non-exposition à la variété de contenu et notre polarisation politique...
 
@@ -400,8 +396,27 @@ Sans donner d'indication, les deux utilisatrices se sont rendues jusqu'au bout d
 Pour simuler le scénario de l'entreprise, je pourrais créer la suite avec une épreuve stressante dans le genre "vous avez 30 secondes pour fermer les pop-ups /VIRUS avec les genous". Cela donnerait une vraie mission à compléter.
 
 
-BILAN DE FRICTION
+# BILAN DE FRICTION
+## 21 décembre 2026
 
 J'ai beaucoup aimé travailler avec l'approche de la friction, cependant ça demande une plus grande réfléxion UX que d'habitude. Comme on va à contre courant des habitudes et des interfaces habituelles, ça demande plus de prévisibilité des possibles réactions des utilisateurs.rices pour garder les jusqu'au bout de l'expérience et réaliser les effets désirés. 
 
-La friction que je visais avec mon jeu était surtout l'interaction par le corps et le mouvement dans une interface qui normalement demande presque aucun mouvement 
+La friction que je visais avec mon jeu était surtout l'interaction par le corps et le mouvement.
+
+Mon intention de départ était de forcer les travailleurs collés le nez à leurs écrans à se lever et bouger. Les positions de travail devant l'ordinateur peuvent amener tellement de problème corporel, c'est cela qui m'a inspiré. Finalement c'est une manière de prendre soin de ces travailleurs de bureau selon moi. 
+
+Explorer ce point de friction au sein d’une interface familière comme celle de macOS, reconnue pour son intuitivité et sa volonté de fluidifier l’expérience utilisateur, constituait à mes yeux à la fois l’aspect le plus intéressant et le plus complexe du projet.
+
+Premièrement j'ai réalisé l'importance de rester le plus fidèle possible au style de cette interface dans tous les aspects du jeu. 
+En suite, avec un peu de recul, je trouve ça difficile de designer de la friction de manière "seamless" pour cadrer dans un environnement parfaitement intuitif. Une interface qui normalement demande presque aucun mouvement du corps doit maintenant devenir une interface qui ne fonctionne qu'avec les genous et les pieds... 
+
+Peut-être que j'ai aussi touché un petit peu à l'inconfort par le fait de devoir s'éloigner, faire des gestes et mouvements imprévisibles surtout dans des contextes de travail dans un café (test avec Marion). 
+
+Je pense qu'en allant plus loin dans mon mini jeu j'aurais pu observer d'autres choses, mais j'imagine qu'une journée d'interaction par le corps à l'écran, et surtout avec les genous pourrait mener simpliement à un désengagement des utilisateurs.rices.
+
+C'est interessant de voir que la friction contraignante que j'instore est finalement pour le bénéfice des utilisateurs. 
+Cependant, prendre soin de l'utilisateur via une interface numerique pour renouer avec le corps est assez contre-intuitif, ce n'est pas l'approche à laquelle j'aurais pensé naturellement. De plus, imposer cette interaction pourrait aller va l'encontre de leur engagement dans l'éxprience et pourrait mener à l'inverse, qu'ils se désintéressent s'immobilisent. 
+
+Ça aurait été intéréssant de poursuivre plus longtemps le jeu pour voir à quel moment je vois un désengagement. Peut-être que par la suite j'aurais pu concetre mon travail pour faire en sorte que le jeu soit assez long pour qu'il y ait assez de mouvements fait pour que le corps ait bougé, mais pas trop complexe pour que l'utilisateur reste dans une ambiance de jeu et d'engagement. Trouver un équilibre entre l’inconfort provoqué et l'engagement prolongé et les bénéfices atteints. Cela serait aussi une friction pour les désirs de maximiser la productivité des compagnies. 
+
+Pour finir, si ce mini jeu durait 10 min, et s'enclenchait toutes les heures, cela forcerait des poses de travail louphoques. Là cela deviendrait des poses de frictions contraignantes obligatoires mais pour le bien-être, et peut-être des moments brise-glace sociales qui rapprochent! 
